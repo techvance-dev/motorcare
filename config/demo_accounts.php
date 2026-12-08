@@ -6,5 +6,4 @@
  */
 return [
     ['name' => 'Demo MotorCare', 'email' => 'demo@motorcare.local',  'password' => 'Motor12345'],
-    ['name' => 'Admin Uji',      'email' => 'admin@motorcare.local', 'password' => 'Admin12345'],
 ];

@@ -7,7 +7,7 @@ document.addEventListener('click', function (e) {
   if (e.target.closest && e.target.closest('[data-print]')) { window.print(); }
 });
 
-// Isi otomatis form login dari tabel akun demo
+// Masuk otomatis menggunakan akun demo
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-fill-login]');
   if (!b) { return; }
@@ -15,4 +15,5 @@ document.addEventListener('click', function (e) {
   if (!f) { return; }
   f.querySelector('[name=email]').value = b.getAttribute('data-email');
   f.querySelector('[name=password]').value = b.getAttribute('data-password');
+  f.requestSubmit();
 });

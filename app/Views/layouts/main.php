@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title) ?> | <?= e(config('name')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= e(asset('css/app.css')) ?>" rel="stylesheet">
+    <link href="<?= e(asset('css/app.css') . '?v=' . filemtime(__DIR__ . '/../../../public/assets/css/app.css')) ?>" rel="stylesheet">
 </head>
-<body class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 no-print">
+<body class="app-shell">
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar mb-4 no-print">
     <div class="container">
-        <a class="navbar-brand fw-semibold" href="<?= e(url(Auth::check() ? 'dashboard' : '')) ?>">&#127949; MotorCare</a>
+        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="<?= e(url(Auth::check() ? 'dashboard' : '')) ?>">
+            <span class="brand-mark" aria-hidden="true">&#127949;</span><span>MotorCare</span>
+        </a>
         <?php if (Auth::check()): ?>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="nav">
@@ -31,7 +33,7 @@
         <?php endif; ?>
     </div>
 </nav>
-<main class="container pb-5">
+<main class="container app-main pb-5">
     <?php foreach (pull_flash() as $f): ?>
         <div class="alert alert-<?= e($f['type']) ?> alert-dismissible fade show no-print" role="alert">
             <?= e($f['message']) ?>
@@ -41,6 +43,6 @@
     <?= $content ?>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= e(asset('js/app.js')) ?>"></script>
+<script src="<?= e(asset('js/app.js') . '?v=' . filemtime(__DIR__ . '/../../../public/assets/js/app.js')) ?>"></script>
 </body>
 </html>
