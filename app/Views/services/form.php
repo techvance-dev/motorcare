@@ -1,7 +1,7 @@
 <?php $id = $vehicle['id']; ?>
 <h1 class="h3 mb-1">Catat servis</h1>
 <p class="text-muted"><?= e($vehicle['name']) ?> &middot; km saat ini <?= e(format_km($vehicle['current_km'])) ?></p>
-<div class="card" style="max-width:720px"><div class="card-body">
+<div class="card app-form-card" style="max-width:720px"><div class="card-body">
 <form method="post" action="<?= e(url('vehicles/' . $id . '/services')) ?>" novalidate><?= csrf_field() ?>
   <div class="row g-3">
     <div class="col-12"><label class="form-label">Jenis perawatan <small class="text-muted">(satu catatan = satu jenis)</small></label>

@@ -33,6 +33,16 @@ class ReportController extends Controller
     public function index(): void
     {
         $uid = $this->requireAuth();
-        $this->view('reports/index', ['title' => 'Laporan', 'vehicles' => Vehicle::listByUser($uid)]);
+        $summaries = [];
+        foreach (ServiceRecord::summariesByUser($uid) as $summary) {
+            $summaries[(int) $summary['vehicle_id']] = $summary;
+        }
+
+        $this->view('reports/index', [
+            'title'     => 'Laporan',
+            'vehicles'  => Vehicle::listByUser($uid),
+            'summaries' => $summaries,
+            'monthlySummary' => ServiceRecord::monthlySummaryByUser($uid),
+        ]);
     }
 }

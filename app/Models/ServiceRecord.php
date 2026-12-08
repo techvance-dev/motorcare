@@ -85,4 +85,55 @@ class ServiceRecord
 
         return Database::one($sql, $p) ?? ['total' => 0, 'total_cost' => 0];
     }
+
+    public static function summariesByUser(int $userId): array
+    {
+        return Database::all(
+            'SELECT v.id AS vehicle_id, COUNT(r.id) AS total, COALESCE(SUM(r.cost), 0) AS total_cost,
+                    MAX(r.service_date) AS latest_date
+             FROM vehicles v
+             LEFT JOIN service_records r ON r.vehicle_id = v.id AND r.is_archived = 0
+             WHERE v.user_id = ? AND v.is_archived = 0
+             GROUP BY v.id, v.name
+             ORDER BY v.name',
+            [$userId]
+        );
+    }
+
+    public static function monthlySummaryByUser(int $userId): array
+    {
+        $months = 6;
+        $start = (new \DateTimeImmutable('first day of this month'))
+            ->modify('-' . ($months - 1) . ' months');
+        $rows = Database::all(
+            "SELECT DATE_FORMAT(r.service_date, '%Y-%m') AS month_key,
+                    COUNT(*) AS total, COALESCE(SUM(r.cost), 0) AS total_cost
+             FROM service_records r
+             JOIN vehicles v ON v.id = r.vehicle_id
+             WHERE v.user_id = ? AND v.is_archived = 0 AND r.is_archived = 0 AND r.service_date >= ?
+             GROUP BY month_key
+             ORDER BY month_key",
+            [$userId, $start->format('Y-m-d')]
+        );
+
+        $byMonth = [];
+        foreach ($rows as $row) {
+            $byMonth[$row['month_key']] = $row;
+        }
+
+        $monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        $summary = [];
+        for ($offset = 0; $offset < $months; $offset++) {
+            $month = $start->modify('+' . $offset . ' months');
+            $key = $month->format('Y-m');
+            $row = $byMonth[$key] ?? [];
+            $summary[] = [
+                'label'      => $monthNames[(int) $month->format('n') - 1] . ' ' . $month->format('y'),
+                'total'      => (int) ($row['total'] ?? 0),
+                'total_cost' => (float) ($row['total_cost'] ?? 0),
+            ];
+        }
+
+        return $summary;
+    }
 }

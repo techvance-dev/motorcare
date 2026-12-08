@@ -8,7 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="<?= e(asset('css/app.css') . '?v=' . filemtime(__DIR__ . '/../../../public/assets/css/app.css')) ?>" rel="stylesheet">
 </head>
-<body class="app-shell">
+<body class="app-shell<?= Auth::check() ? ' app-authenticated' : ' app-guest' ?>">
 <nav class="navbar navbar-expand-lg navbar-dark app-navbar mb-4 no-print">
     <div class="container">
         <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="<?= e(url(Auth::check() ? 'dashboard' : '')) ?>">
