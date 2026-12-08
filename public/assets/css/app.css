@@ -1,0 +1,7 @@
+.card { border-radius: .6rem; }
+.table th { white-space: nowrap; }
+@media print {
+  .no-print, .navbar { display: none !important; }
+  body { background: #fff !important; }
+  .card { border: 0 !important; box-shadow: none !important; }
+}
