@@ -195,6 +195,67 @@ body.app-shell::after {
 .report-trend-empty { display: flex; align-items: center; justify-content: flex-start; gap: 1rem; margin-top: .75rem; padding: .65rem 0 0; border-top: 1px solid #e8edf4; }
 .report-trend-empty strong { color: #364a64; font-size: .8rem; }
 .report-trend-empty p { margin: .2rem 0 0; color: #78869a; font-size: .73rem; }
+.vehicle-index-heading { align-items: center !important; }
+.vehicle-index-actions, .type-index-actions { display: flex; align-items: center; gap: .75rem; }
+.vehicle-list-card { color: var(--ink); }
+.vehicle-list-card .card-body { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-height: 250px; padding: 1.15rem; }
+.vehicle-list-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.vehicle-overline { color: #4586d5; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.vehicle-list-heading h2 { margin: .2rem 0; font-size: 1.25rem; font-weight: 750; letter-spacing: -.025em; }
+.vehicle-list-heading h2 a { color: #1d2e45; text-decoration: none; }
+.vehicle-list-heading h2 a:hover { color: #2878f0; }
+.vehicle-list-heading p { margin: 0; color: #738198; font-size: .82rem; }
+.vehicle-odometer { display: grid; min-width: 150px; gap: .2rem; padding: .7rem .85rem; border: 1px solid #e4edf8; border-radius: .7rem; background: #f5f8fd; }
+.vehicle-odometer span, .vehicle-list-meta span { color: #7b899d; font-size: .68rem; font-weight: 650; }
+.vehicle-odometer strong { color: #20324a; font-size: 1.25rem; font-weight: 780; }
+.vehicle-list-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.vehicle-list-meta > div { display: grid; gap: .18rem; padding: .58rem .7rem; border: 1px solid #edf1f6; border-radius: .6rem; }
+.vehicle-list-meta strong { overflow: hidden; color: #354861; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.vehicle-list-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vehicle-quick-card { background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(241,247,255,.96)); }
+.vehicle-quick-card .card-body { display: flex; flex-direction: column; justify-content: center; gap: .65rem; padding: 1.15rem; }
+.vehicle-quick-card h2 { margin: 0; color: #1d2e45; font-size: 1.05rem; font-weight: 750; }
+.vehicle-quick-card p { margin: -.35rem 0 .1rem; color: #738198; font-size: .78rem; }
+.vehicle-quick-card a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .75rem; border: 1px solid #e5ecf5; border-radius: .65rem; background: rgba(255,255,255,.75); color: #2878f0; text-decoration: none; }
+.vehicle-quick-card a:hover { border-color: #b6d0f2; background: #fff; }
+.vehicle-quick-card a > span:first-child { display: grid; gap: .15rem; }
+.vehicle-quick-card a strong { color: #273951; font-size: .78rem; }
+.vehicle-quick-card a small { color: #7a8799; font-size: .68rem; }
+.vehicle-quick-card a > span:last-child { font-size: 1.05rem; }
+.vehicle-empty-state { margin-bottom: .85rem; }
+.archived-vehicles { margin-top: .9rem; padding: .9rem 1rem; border: 1px solid rgba(198, 219, 246, .16); border-radius: .8rem; background: rgba(8, 24, 42, .42); }
+.archived-vehicles-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
+.archived-vehicles-heading h2 { margin: 0; color: #edf5ff; font-size: .9rem; font-weight: 750; }
+.archived-vehicles-heading p { margin: .18rem 0 0; color: rgba(222, 235, 252, .62); font-size: .7rem; }
+.archived-vehicles-heading > span { color: rgba(239, 247, 255, .72); font-size: .7rem; }
+.archived-vehicle-list { display: grid; gap: .45rem; }
+.archived-vehicle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .7rem; border: 1px solid rgba(202, 222, 255, .1); border-radius: .6rem; background: rgba(234, 244, 255, .055); }
+.archived-vehicle > span { display: grid; gap: .12rem; }
+.archived-vehicle strong { color: #edf5ff; font-size: .76rem; }
+.archived-vehicle small { color: rgba(222, 235, 252, .62); font-size: .68rem; }
+.type-index-heading { align-items: center !important; }
+.type-interval-note { display: flex; align-items: center; gap: .65rem; margin-bottom: .8rem; padding: .65rem .8rem; border: 1px solid rgba(125, 179, 245, .22); border-radius: .65rem; background: rgba(54, 113, 185, .12); color: rgba(232, 241, 255, .76); font-size: .72rem; }
+.type-interval-note strong { flex: 0 0 auto; color: #a9d0ff; font-size: .72rem; }
+.type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.type-card { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; gap: .75rem; padding: .9rem 1rem; border: 1px solid rgba(214, 225, 240, .82); border-radius: .8rem; background: rgba(255, 255, 255, .97); color: var(--ink); box-shadow: 0 8px 24px rgba(4, 17, 35, .08); }
+.type-card-heading, .type-card-identity, .type-card-footer { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.type-card-identity { justify-content: flex-start; min-width: 0; }
+.type-card-mark { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: .68rem; background: #eaf2ff; color: #347ee3; font-size: .9rem; font-weight: 800; }
+.type-card-identity > div { min-width: 0; }
+.type-card-identity h2 { overflow: hidden; margin: 0 0 .15rem; color: #1d2e45; font-size: .84rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.type-card-identity p { overflow: hidden; margin: 0; color: #78869a; font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+.type-status, .type-source { display: inline-flex; align-items: center; flex: 0 0 auto; padding: .24rem .48rem; border-radius: 999px; font-size: .62rem; font-weight: 750; }
+.type-status.is-active { background: #e8f7ef; color: #23804e; }
+.type-status.is-inactive { background: #eef1f5; color: #6b7890; }
+.type-card-interval { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem .65rem; border: 1px solid #edf1f6; border-radius: .58rem; background: #f8fafd; }
+.type-card-interval span { color: #7b899d; font-size: .68rem; }
+.type-card-interval strong { color: #354861; font-size: .73rem; font-weight: 700; text-align: right; }
+.type-card-footer { min-height: 30px; }
+.type-source.is-default { background: #eaf2ff; color: #3974bc; }
+.type-source.is-custom { background: #f0eaff; color: #7251a8; }
+.type-card-note { color: #8591a2; font-size: .65rem; text-align: right; }
+.type-card-actions { display: flex; align-items: center; gap: .4rem; }
+.type-empty-state { margin-bottom: .85rem; }
 
 .auth-layout {
   width: min(1120px, 100%);
@@ -268,6 +329,10 @@ body.app-shell::after {
   .monthly-chart { gap: .4rem; }
   .report-index-heading { align-items: flex-start !important; flex-direction: column; gap: .65rem; }
   .report-overview-stats { justify-content: flex-start; }
+  .vehicle-index-heading, .type-index-heading { align-items: flex-start !important; flex-direction: column; gap: .65rem; }
+  .vehicle-index-actions, .type-index-actions { align-items: flex-start; flex-wrap: wrap; }
+  .type-grid { grid-template-columns: 1fr; }
+  .type-interval-note { align-items: flex-start; flex-direction: column; gap: .2rem; }
   .auth-layout { width: min(620px, 100%); min-height: 0; grid-template-columns: 1fr; gap: 1.6rem; padding: 1rem 0 2.5rem; }
   .auth-story { padding-top: .25rem; }
   .auth-story > .auth-eyebrow { margin-top: 2rem; }
@@ -284,6 +349,15 @@ body.app-shell::after {
   .dashboard-kpi { min-height: 100px; padding: .7rem; }
   .kpi-value { font-size: 1.7rem; }
   .report-card-heading { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .vehicle-list-heading { flex-direction: column; }
+  .vehicle-odometer { min-width: 0; }
+  .vehicle-list-meta { grid-template-columns: 1fr; }
+  .vehicle-list-actions { flex-direction: column; align-items: stretch; }
+  .archived-vehicle { align-items: flex-start; flex-direction: column; }
+  .type-card-heading { align-items: flex-start; }
+  .type-card-identity { align-items: flex-start; }
+  .type-card-footer { align-items: flex-start; flex-direction: column; }
+  .type-card-note { text-align: left; }
   .report-trend { padding: .85rem; }
   .report-trend-empty { align-items: flex-start; flex-direction: column; gap: .6rem; }
   .monthly-chart-column > strong { font-size: .56rem; }

@@ -1,30 +1,94 @@
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 mb-0">Kendaraan</h1>
-  <a href="<?= e(url('vehicles/create')) ?>" class="btn btn-primary">+ Tambah kendaraan</a>
+<?php $activeCount = count($vehicles); $archivedCount = count($archived); ?>
+<div class="d-flex justify-content-between align-items-center mb-3 vehicle-index-heading">
+  <div>
+    <h1 class="h3 mb-1">Kendaraan</h1>
+    <p class="page-subtitle mb-0">Kelola kendaraan dan pantau kilometer terakhirnya.</p>
+  </div>
+  <div class="vehicle-index-actions">
+    <div class="report-overview-stats">
+      <span><strong><?= $activeCount ?></strong> aktif</span>
+      <span><strong><?= $archivedCount ?></strong> diarsipkan</span>
+    </div>
+    <a href="<?= e(url('vehicles/create')) ?>" class="btn btn-primary">+ Tambah kendaraan</a>
+  </div>
 </div>
-<div class="card mb-4"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
-<thead><tr><th>Nama</th><th>Merek / Model</th><th>Tahun</th><th>Plat</th><th class="text-end">Kilometer</th><th></th></tr></thead>
-<tbody>
-<?php foreach ($vehicles as $v): ?>
-<tr>
-  <td><a href="<?= e(url('vehicles/' . $v['id'])) ?>" class="fw-semibold text-decoration-none"><?= e($v['name']) ?></a></td>
-  <td><?= e($v['brand'] . ' ' . $v['model']) ?></td><td><?= e($v['year']) ?></td><td><?= e($v['plate_number'] ?? '-') ?></td>
-  <td class="text-end"><?= e(format_km($v['current_km'])) ?></td>
-  <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="<?= e(url('vehicles/' . $v['id'])) ?>">Detail</a></td>
-</tr>
-<?php endforeach; ?>
-<?php if (!$vehicles): ?><tr><td colspan="6" class="text-muted text-center py-4">Belum ada kendaraan aktif.</td></tr><?php endif; ?>
-</tbody></table></div></div>
+
+<?php if ($vehicles): ?>
+<div class="row g-2 vehicle-index-grid">
+  <?php foreach ($vehicles as $v): ?>
+    <div class="<?= count($vehicles) === 1 ? 'col-lg-7' : 'col-xl-6' ?>">
+      <article class="card h-100 vehicle-list-card">
+        <div class="card-body">
+          <div class="vehicle-list-heading">
+            <div>
+              <span class="vehicle-overline">Kendaraan aktif</span>
+              <h2><a href="<?= e(url('vehicles/' . $v['id'])) ?>"><?= e($v['name']) ?></a></h2>
+              <p><?= e($v['brand'] . ' ' . $v['model']) ?></p>
+            </div>
+            <div class="vehicle-odometer">
+              <span>Kilometer saat ini</span>
+              <strong><?= e(format_km($v['current_km'])) ?></strong>
+            </div>
+          </div>
+          <div class="vehicle-list-meta">
+            <div><span>Tahun</span><strong><?= e($v['year']) ?></strong></div>
+            <div><span>Plat nomor</span><strong><?= e($v['plate_number'] ?: 'Belum diisi') ?></strong></div>
+          </div>
+          <div class="vehicle-list-actions">
+            <a class="btn btn-outline-primary btn-sm" href="<?= e(url('vehicles/' . $v['id'])) ?>">Detail kendaraan</a>
+            <a class="btn btn-outline-secondary btn-sm" href="<?= e(url('vehicles/' . $v['id'] . '/odometer')) ?>">Update km</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  <?php endforeach; ?>
+
+  <?php if (count($vehicles) === 1): $v = $vehicles[0]; ?>
+    <div class="col-lg-5">
+      <section class="card h-100 vehicle-quick-card">
+        <div class="card-body">
+          <span class="vehicle-overline">Akses cepat</span>
+          <h2>Rawat <?= e($v['name']) ?></h2>
+          <p>Pilih tindakan untuk melanjutkan pengelolaan kendaraan.</p>
+          <a href="<?= e(url('vehicles/' . $v['id'] . '/services/create')) ?>">
+            <span><strong>Catat servis</strong><small>Simpan pekerjaan dan biaya perawatan.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="<?= e(url('vehicles/' . $v['id'] . '/settings')) ?>">
+            <span><strong>Atur interval</strong><small>Sesuaikan jadwal dari buku manual.</small></span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  <?php endif; ?>
+</div>
+<?php else: ?>
+  <div class="empty-state vehicle-empty-state">
+    <h2>Belum ada kendaraan aktif</h2>
+    <p>Tambahkan kendaraan untuk mulai mencatat servis dan memantau kilometer.</p>
+    <a href="<?= e(url('vehicles/create')) ?>" class="btn btn-primary">Tambah kendaraan</a>
+  </div>
+<?php endif; ?>
 
 <?php if ($archived): ?>
-<h2 class="h6 text-muted">Diarsipkan</h2>
-<ul class="list-group">
-<?php foreach ($archived as $v): ?>
-  <li class="list-group-item d-flex justify-content-between align-items-center">
-    <span><?= e($v['name']) ?> <small class="text-muted"><?= e($v['brand'] . ' ' . $v['model']) ?></small></span>
-    <form method="post" action="<?= e(url('vehicles/' . $v['id'] . '/archive')) ?>" class="m-0"><?= csrf_field() ?>
-      <button class="btn btn-sm btn-outline-primary">Aktifkan kembali</button></form>
-  </li>
-<?php endforeach; ?>
-</ul>
+<section class="archived-vehicles">
+  <div class="archived-vehicles-heading">
+    <div>
+      <h2>Diarsipkan</h2>
+      <p>Kendaraan yang diarsipkan tetap tersimpan dan bisa diaktifkan kembali.</p>
+    </div>
+    <span><?= $archivedCount ?> kendaraan</span>
+  </div>
+  <div class="archived-vehicle-list">
+    <?php foreach ($archived as $v): ?>
+      <div class="archived-vehicle">
+        <span><strong><?= e($v['name']) ?></strong><small><?= e($v['brand'] . ' ' . $v['model']) ?></small></span>
+        <form method="post" action="<?= e(url('vehicles/' . $v['id'] . '/archive')) ?>" class="m-0"><?= csrf_field() ?>
+          <button class="btn btn-sm btn-outline-primary">Aktifkan kembali</button>
+        </form>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</section>
 <?php endif; ?>
