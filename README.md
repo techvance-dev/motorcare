@@ -6,23 +6,30 @@ Stack: PHP 8.0+ Native (MVC-lite), MySQL/MariaDB (PDO), Bootstrap 5, Apache (XAM
 
 ## Fitur (v1)
 - Registrasi, login, profil, ganti kata sandi
-- Banyak kendaraan per akun (arsip, bukan hapus permanen)
+- Dashboard ringkas dengan status perawatan dan langkah berikutnya
+- Ringkasan kendaraan, akses cepat untuk servis dan interval, serta arsip (bukan hapus permanen)
 - Update kilometer + riwayat odometer (koreksi wajib beralasan)
-- Jenis perawatan bawaan + buatan sendiri; interval km/bulan **per kendaraan**
+- Jenis perawatan bawaan + buatan sendiri; interval acuan dapat disesuaikan **per kendaraan**
 - Catat servis (satu catatan = satu jenis); odometer ikut naik bila km servis lebih besar
-- Dashboard status: Aman / Mendekati jadwal / Terlambat / Belum ada riwayat (pengingat di dalam aplikasi)
-- Laporan riwayat per kendaraan, filter tanggal, ringkasan, cetak
+- Dashboard status: Aman / Mendekati jadwal / Terlambat / Belum ada riwayat
+- Laporan ringkasan servis dan biaya, tren biaya enam bulan, filter tanggal, dan cetak
+- Tampilan responsif untuk desktop dan ponsel
 
-## Instalasi lokal
-1. Salin `.env.example` menjadi `.env` lalu isi `DB_PASSWORD` bila perlu (`.env` tidak ikut Git).
-2. Pastikan database `motorcare` sudah ada (phpMyAdmin).
-3. Pasang tabel: impor `database/motorcare_full.sql` (sudah termasuk CREATE DATABASE) atau `database/schema.sql` ke database yang sudah ada; atau `php database/install.php`.
-4. Aktifkan `mod_rewrite` Apache; VirtualHost mengarah ke folder `public` (`http://motorcare.local`).
-5. Buka `http://motorcare.local` → Daftar → tambah kendaraan.
+## Menjalankan lokal (Windows/XAMPP)
+1. Clone repository ke folder web XAMPP, misalnya `C:\xampp\htdocs\motorcare`.
+2. Salin `.env.example` menjadi `.env`; sesuaikan konfigurasi database jika perlu. File `.env` tidak ikut Git.
+3. Jalankan MySQL dari XAMPP. Buat database dengan mengimpor `database/motorcare_full.sql` melalui phpMyAdmin (file ini membuat database `motorcare`), atau buat database tersebut lalu impor `database/schema.sql`. Alternatifnya, jalankan `php database/install.php` setelah database dibuat.
+4. Jalankan Apache dari XAMPP, aktifkan `mod_rewrite`, dan arahkan VirtualHost ke folder `public`. Pastikan `motorcare.local` diarahkan ke `127.0.0.1`.
+5. Buka `http://motorcare.local`, daftar akun, lalu tambahkan kendaraan.
 
 ## Struktur
 app/Core (Router, View, Database, Auth, Controller, Validator) · app/Controllers · app/Models ·
 app/Services (ReminderService, OdometerService) · app/Views · routes/web.php · database/ · public/
+
+## Database dan data pribadi
+- File SQL di `database/` berisi struktur tabel dan jenis perawatan bawaan untuk memasang aplikasi.
+- Akun, kendaraan, catatan servis, dan data MySQL lokal tidak ikut di-push ke GitHub.
+- Jangan commit `.env` atau ekspor database yang berisi data pribadi.
 
 ## Catatan
 - Atribut tabel adalah rancangan implementasi; cocokkan dengan Data Dictionary/ERD final.
