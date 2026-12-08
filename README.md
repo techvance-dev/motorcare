@@ -15,6 +15,17 @@ Stack: PHP 8.0+ Native (MVC-lite), MySQL/MariaDB (PDO), Bootstrap 5, Apache (XAM
 - Laporan ringkasan servis dan biaya, tren biaya enam bulan, filter tanggal, dan cetak
 - Tampilan responsif untuk desktop dan ponsel
 
+## Tampilan aplikasi
+Screenshot menggunakan akun demo; detail identitas kendaraan disamarkan.
+
+| Dashboard | Kendaraan |
+| --- | --- |
+| ![Dashboard MotorCare](docs/screenshots/dashboard.png) | ![Daftar kendaraan MotorCare](docs/screenshots/vehicles.png) |
+
+| Jenis perawatan | Laporan |
+| --- | --- |
+| ![Jenis perawatan MotorCare](docs/screenshots/maintenance-types.png) | ![Laporan MotorCare](docs/screenshots/reports.png) |
+
 ## Menjalankan lokal (Windows/XAMPP)
 1. Clone repository ke folder web XAMPP, misalnya `C:\xampp\htdocs\motorcare`.
 2. Salin `.env.example` menjadi `.env`; sesuaikan konfigurasi database jika perlu. File `.env` tidak ikut Git.
